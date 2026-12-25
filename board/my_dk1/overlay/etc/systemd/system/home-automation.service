@@ -1,0 +1,23 @@
+[Unit]
+Description=Home automation dashboard (BME280 on I2C5)
+After=weston.service
+BindsTo=weston.service
+
+[Service]
+Type=simple
+Environment=XDG_RUNTIME_DIR=/run/user/0
+Environment=WAYLAND_DISPLAY=wayland-1
+Environment=QT_QPA_PLATFORM=wayland
+Environment=QT_QPA_FONTDIR=/usr/share/fonts/dejavu
+Environment=LANG=en_US.UTF-8
+# BME280 temperature file ('*' = I2C/IIO device number, found by the app;
+# humidity and pressure are read from the same folder)
+Environment=HA_TEMP_PATH=/sys/bus/i2c/drivers/bmp280/*/iio:device*/in_temp_input
+# Start late: if started right after Weston, the mouse cursor stays invisible (cause unknown, 10 s tested OK)
+ExecStartPre=/bin/sleep 10
+ExecStart=/usr/bin/home_automation
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=weston.service

@@ -1,0 +1,7 @@
+[Match]
+Name=end0
+
+[Network]
+Address=192.168.189.59/24
+Gateway=192.168.189.1
+DNS=192.168.189.1

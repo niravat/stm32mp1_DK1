@@ -1,0 +1,20 @@
+[Unit]
+Description=Hello QML test app
+After=weston.service
+BindsTo=weston.service
+
+[Service]
+Type=simple
+Environment=XDG_RUNTIME_DIR=/run/user/0
+Environment=WAYLAND_DISPLAY=wayland-1
+Environment=QT_QPA_PLATFORM=wayland
+Environment=QT_QPA_FONTDIR=/usr/share/fonts/dejavu
+Environment=LANG=en_US.UTF-8
+# Start late: if started right after Weston, the mouse cursor stays invisible (cause unknown, 10 s tested OK)
+ExecStartPre=/bin/sleep 10
+ExecStart=/usr/bin/hello_qml
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=weston.service

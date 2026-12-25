@@ -1,0 +1,18 @@
+[Unit]
+Description=Weston Wayland compositor (HDMI)
+After=systemd-udev-trigger.service systemd-udevd.service
+Wants=systemd-udev-trigger.service
+
+[Service]
+Type=notify
+User=root
+Environment=XDG_RUNTIME_DIR=/run/user/0
+RuntimeDirectory=user/0
+RuntimeDirectoryMode=0700
+ExecStartPre=/usr/bin/udevadm settle --timeout=10
+ExecStart=/usr/bin/weston --backend=drm --socket=wayland-1 --modules=systemd-notify.so --log=/var/log/weston.log
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-3-Clause)
+/*
+ * STM32MP157A-DK1 + external sensors.
+ * Stock board device tree, plus I2C5 enabled with a BME280.
+ *
+ * I2C5 is on the 40-pin GPIO header (CN2):
+ *   pin 1 = 3V3, pin 3 = SDA (PA12), pin 5 = SCL (PA11), pin 6 = GND
+ *   (also on the Arduino connector CN13 as D14 = SDA, D15 = SCL)
+ *
+ * Seengreat BME280: I2C address 0x76 on this board (checked with i2cdetect;
+ * 0x77 would be the ADDR switch default with SDO/MISO not tied to GND).
+ */
+#include "st/stm32mp157a-dk1.dts"
+
+&i2c5 {
+	clock-frequency = <100000>;	/* 100 kHz: safe with module/wire pull-ups */
+	status = "okay";
+
+	bme280@76 {
+		compatible = "bosch,bme280";
+		reg = <0x76>;
+	};
+};
